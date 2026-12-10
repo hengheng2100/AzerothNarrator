@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: AzerothNarrator - Lore Data
+## Title-zhCN: 艾泽拉斯叙事助手 - 故事与字幕数据包
+## Notes: Story graph, trigger index & bilingual (zhCN/enUS) original subtitles for AzerothNarrator
+## Notes-zhCN: 艾泽拉斯叙事助手轻量化剧情节点、双阵营视角与中英双语字幕数据包
+## Author: hengheng2100 (AzerothNarrator Team)
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\AzerothNarrator\Textures\HearthChronicle
+## X-Category: Quests & Leveling, Audio & Video, Roleplay
+## X-Website: https://github.com/hengheng2100/AzerothNarrator
+## Dependencies: AzerothNarrator
+
+LoreData.lua

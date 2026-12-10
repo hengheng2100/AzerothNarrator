@@ -1,0 +1,15 @@
+# Keep the Git repository clean and lightweight (< 3 MB)
+# Large .ogg voice packs are distributed via GitHub Releases & Addon Managers
+*.ogg
+*.flac
+*.wav
+*.mp3
+*.db
+*.sqlite
+*.zip
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+dist/

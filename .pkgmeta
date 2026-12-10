@@ -1,0 +1,19 @@
+package-as: AzerothNarrator
+
+enable-nolib-creation: no
+
+move-folders:
+  AzerothNarrator/AzerothNarrator: AzerothNarrator
+  AzerothNarrator/AzerothNarrator_Lore: AzerothNarrator_Lore
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - .github
+  - docs
+  - README.md
+  - README_zhCN.md
+  - THIRD_PARTY_NOTICES.md
+  - .gitignore
