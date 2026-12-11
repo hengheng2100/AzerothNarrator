@@ -1003,19 +1003,14 @@ function UI:InitMinimapButton(db)
         if button == "RightButton" then
             UI:ToggleQuickMenu(self)
         else
-            if UI.menu and UI.menu:IsShown() then UI.menu:Hide() end
             local isVisible = UI.frame:IsShown() and not (UI.fadeState and UI.fadeState.to == 0)
             if isVisible then
+                if UI.menu and UI.menu:IsShown() then UI.menu:Hide() end
                 UI:Hide()
             elseif AN.Player:IsPlaying() then
+                if UI.menu and UI.menu:IsShown() then UI.menu:Hide() end
                 UI.progressActive = true
                 UI:Show(false)
-            elseif AN.Journey then
-                if AN.Journey.win and AN.Journey.win:IsShown() then
-                    AN.Journey.win:Hide()
-                else
-                    AN.Journey:OpenWindow(false)
-                end
             else
                 UI:ToggleQuickMenu(self)
             end

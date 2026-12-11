@@ -2,6 +2,11 @@
 
 All notable changes to **AzerothNarrator** are documented in this file.
 
+## [1.0.1] - 2026-12-11 — UI & Minimap Polish / 界面与交互精修
+- **Minimap Left-Click**: Clicking the minimap Candlelight icon while idle now opens the quick menu directly (toggles the storyteller card during playback).
+- **Adventure Journal UI**: Streamlined the opt-in prompt and journal panel with cleaner, warmer tavern wording and a more compact layout.
+- *(Voice packs are unchanged from v1.0.0 — only the ~0.9 MB core package needs updating.)*
+
 ## [1.0.0] - 2026-12-10 — Bilingual Launch / 双大陆中英双语首发版
 
 ### Highlights / 核心发布内容

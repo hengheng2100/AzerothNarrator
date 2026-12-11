@@ -4490,7 +4490,7 @@ function Journey:BuildWindow()
     if self.win then return self.win end
 
     local f = CreateFrame("Frame", "AzerothNarratorJourneyFrame", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    f:SetSize(548, 548)
+    f:SetSize(508, 456)
     f:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
     f:SetFrameStrata("DIALOG")
     f:SetClampedToScreen(true)
@@ -4555,40 +4555,40 @@ function Journey:BuildWindow()
     authLead:SetTextColor(0.98, 0.86, 0.54)
     authBox.lead = authLead
 
-    local authBody = authBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    authBody:SetPoint("TOPLEFT", authLead, "BOTTOMLEFT", 0, -12)
-    authBody:SetPoint("TOPRIGHT", authLead, "BOTTOMRIGHT", 0, -12)
+    local authBody = authBox:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    authBody:SetPoint("TOPLEFT", authLead, "BOTTOMLEFT", 0, -14)
+    authBody:SetPoint("TOPRIGHT", authLead, "BOTTOMRIGHT", 0, -14)
     authBody:SetJustifyH("LEFT")
-    authBody:SetSpacing(4)
+    authBody:SetSpacing(6)
     authBody:SetTextColor(0.92, 0.87, 0.76)
     authBox.body = authBody
 
     local authPromise = authBox:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    authPromise:SetPoint("TOPLEFT", authBody, "BOTTOMLEFT", 0, -16)
-    authPromise:SetPoint("TOPRIGHT", authBody, "BOTTOMRIGHT", 0, -16)
+    authPromise:SetPoint("TOPLEFT", authBody, "BOTTOMLEFT", 0, -20)
+    authPromise:SetPoint("TOPRIGHT", authBody, "BOTTOMRIGHT", 0, -20)
     authPromise:SetJustifyH("LEFT")
-    authPromise:SetSpacing(4)
+    authPromise:SetSpacing(5)
     authPromise:SetTextColor(0.68, 0.86, 0.64)
     authBox.promise = authPromise
 
-    local btnAccept = MakeGoldBtn(authBox, "", 190, 28, function()
+    local btnAccept = MakeGoldBtn(authBox, "", 148, 28, function()
         Journey:AuthorizeAndEnable()
     end, true)
-    btnAccept:SetPoint("BOTTOMLEFT", 4, 10)
+    btnAccept:SetPoint("BOTTOMLEFT", 4, 14)
     authBox.btnAccept = btnAccept
 
-    local btnDecline = MakeGoldBtn(authBox, "", 110, 28, function()
+    local btnDecline = MakeGoldBtn(authBox, "", 100, 28, function()
         f:Hide()
     end, false)
     btnDecline:SetPoint("LEFT", btnAccept, "RIGHT", 10, 0)
     authBox.btnDecline = btnDecline
 
     --------------------------------------------------------------------
-    -- View 2: Active Journal Overview + Quick Memo + Export Box
+    -- View 2: Clean Chronicle Timeline + Quick Notes + Export
     --------------------------------------------------------------------
     local mainBox = CreateFrame("Frame", nil, f)
     mainBox:SetPoint("TOPLEFT", 16, -54)
-    mainBox:SetPoint("BOTTOMRIGHT", -16, 14)
+    mainBox:SetPoint("BOTTOMRIGHT", -16, 12)
     f.mainBox = mainBox
 
     local statusTxt = mainBox:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -4596,13 +4596,13 @@ function Journey:BuildWindow()
     statusTxt:SetJustifyH("LEFT")
     mainBox.statusTxt = statusTxt
 
-    local btnToggle = MakeGoldBtn(mainBox, "", 86, 20, function()
+    local btnToggle = MakeGoldBtn(mainBox, "", 64, 20, function()
         Journey:SetEnabled(not Journey:IsRecording())
     end, false)
-    btnToggle:SetPoint("TOPRIGHT", -88, -1)
+    btnToggle:SetPoint("TOPRIGHT", -70, -1)
     mainBox.btnToggle = btnToggle
 
-    local btnClear = MakeGoldBtn(mainBox, "", 82, 20, function()
+    local btnClear = MakeGoldBtn(mainBox, "", 64, 20, function()
         local now = GetTime()
         if now < Journey.confirmClearUntil then
             Journey.confirmClearUntil = 0
@@ -4615,46 +4615,10 @@ function Journey:BuildWindow()
     btnClear:SetPoint("TOPRIGHT", 0, -1)
     mainBox.btnClear = btnClear
 
-    -- Stats summary panel (3 compact lines: milestones + nemesis/ally/crit + beloved zone/exploration/flights)
-    local statCard = CreateFrame("Frame", nil, mainBox, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    statCard:SetPoint("TOPLEFT", 0, -26)
-    statCard:SetPoint("TOPRIGHT", 0, -26)
-    statCard:SetHeight(74)
-    if statCard.SetBackdrop then
-        statCard:SetBackdrop({
-            bgFile = "Interface\\ChatFrame\\ChatFrameBackground",
-            edgeFile = "Interface\\ChatFrame\\ChatFrameBackground",
-            tile = false, edgeSize = 1,
-            insets = { left = 1, right = 1, top = 1, bottom = 1 },
-        })
-        statCard:SetBackdropColor(0.10, 0.075, 0.05, 0.85)
-        statCard:SetBackdropBorderColor(0.62, 0.46, 0.22, 0.45)
-    end
-    local statLine1 = statCard:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    statLine1:SetPoint("TOPLEFT", 10, -8)
-    statLine1:SetPoint("TOPRIGHT", -10, -8)
-    statLine1:SetJustifyH("LEFT")
-    statLine1:SetTextColor(0.95, 0.88, 0.72)
-    mainBox.statLine1 = statLine1
-
-    local statLine2 = statCard:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    statLine2:SetPoint("TOPLEFT", statLine1, "BOTTOMLEFT", 0, -5)
-    statLine2:SetPoint("TOPRIGHT", statLine1, "BOTTOMRIGHT", 0, -5)
-    statLine2:SetJustifyH("LEFT")
-    statLine2:SetTextColor(0.84, 0.70, 0.42)
-    mainBox.statLine2 = statLine2
-
-    local statLine3 = statCard:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    statLine3:SetPoint("TOPLEFT", statLine2, "BOTTOMLEFT", 0, -5)
-    statLine3:SetPoint("TOPRIGHT", statLine2, "BOTTOMRIGHT", 0, -5)
-    statLine3:SetJustifyH("LEFT")
-    statLine3:SetTextColor(0.76, 0.72, 0.58)
-    mainBox.statLine3 = statLine3
-
-    -- Quick Memo / Chapter input bar
+    -- Quick Memo / Chapter input bar (with subtle placeholder)
     local memoWrap = CreateFrame("Frame", nil, mainBox, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    memoWrap:SetPoint("TOPLEFT", 0, -108)
-    memoWrap:SetPoint("TOPRIGHT", -156, -108)
+    memoWrap:SetPoint("TOPLEFT", 0, -28)
+    memoWrap:SetPoint("TOPRIGHT", -148, -28)
     memoWrap:SetHeight(24)
     if memoWrap.SetBackdrop then
         memoWrap:SetBackdrop({
@@ -4672,6 +4636,16 @@ function Journey:BuildWindow()
     memoEdit:SetFontObject("GameFontHighlightSmall")
     memoEdit:SetAutoFocus(false)
     memoEdit:SetMaxLetters(160)
+    local memoPh = memoEdit:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    memoPh:SetPoint("LEFT", 1, 0)
+    memoPh:SetTextColor(0.56, 0.50, 0.40)
+    mainBox.memoPh = memoPh
+    local function SyncMemoPh()
+        memoPh:SetShown((memoEdit:GetText() or "") == "" and not memoEdit:HasFocus())
+    end
+    memoEdit:SetScript("OnEditFocusGained", SyncMemoPh)
+    memoEdit:SetScript("OnEditFocusLost", SyncMemoPh)
+    memoEdit:SetScript("OnTextChanged", SyncMemoPh)
     memoEdit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     memoEdit:SetScript("OnEnterPressed", function(self)
         local txt = self:GetText()
@@ -4682,7 +4656,7 @@ function Journey:BuildWindow()
     end)
     mainBox.memoEdit = memoEdit
 
-    local btnMemo = MakeGoldBtn(mainBox, "", 72, 24, function()
+    local btnMemo = MakeGoldBtn(mainBox, "", 68, 24, function()
         local txt = memoEdit:GetText()
         if txt and txt ~= "" and Journey:AddMemo(txt) then
             memoEdit:SetText("")
@@ -4692,7 +4666,7 @@ function Journey:BuildWindow()
     btnMemo:SetPoint("LEFT", memoWrap, "RIGHT", 6, 0)
     mainBox.btnMemo = btnMemo
 
-    local btnChapter = MakeGoldBtn(mainBox, "", 72, 24, function()
+    local btnChapter = MakeGoldBtn(mainBox, "", 68, 24, function()
         local txt = memoEdit:GetText()
         if txt and txt ~= "" and Journey:AddChapter(txt) then
             memoEdit:SetText("")
@@ -4702,10 +4676,10 @@ function Journey:BuildWindow()
     btnChapter:SetPoint("LEFT", btnMemo, "RIGHT", 6, 0)
     mainBox.btnChapter = btnChapter
 
-    -- Book persona / subtitle input bar
+    -- Book subtitle / motto input bar (with subtle placeholder)
     local tagWrap = CreateFrame("Frame", nil, mainBox, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    tagWrap:SetPoint("TOPLEFT", 0, -138)
-    tagWrap:SetPoint("TOPRIGHT", -82, -138)
+    tagWrap:SetPoint("TOPLEFT", 0, -58)
+    tagWrap:SetPoint("TOPRIGHT", -74, -58)
     tagWrap:SetHeight(24)
     if tagWrap.SetBackdrop then
         tagWrap:SetBackdrop({
@@ -4723,6 +4697,16 @@ function Journey:BuildWindow()
     tagEdit:SetFontObject("GameFontHighlightSmall")
     tagEdit:SetAutoFocus(false)
     tagEdit:SetMaxLetters(90)
+    local tagPh = tagEdit:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    tagPh:SetPoint("LEFT", 1, 0)
+    tagPh:SetTextColor(0.56, 0.50, 0.40)
+    mainBox.tagPh = tagPh
+    local function SyncTagPh()
+        tagPh:SetShown((tagEdit:GetText() or "") == "" and not tagEdit:HasFocus())
+    end
+    tagEdit:SetScript("OnEditFocusGained", SyncTagPh)
+    tagEdit:SetScript("OnEditFocusLost", SyncTagPh)
+    tagEdit:SetScript("OnTextChanged", SyncTagPh)
     tagEdit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     tagEdit:SetScript("OnEnterPressed", function(self)
         Journey:SetBookTagline(self:GetText())
@@ -4730,23 +4714,23 @@ function Journey:BuildWindow()
     end)
     mainBox.tagEdit = tagEdit
 
-    local btnTag = MakeGoldBtn(mainBox, "", 76, 24, function()
+    local btnTag = MakeGoldBtn(mainBox, "", 68, 24, function()
         Journey:SetBookTagline(tagEdit:GetText())
         tagEdit:ClearFocus()
     end, false)
     btnTag:SetPoint("LEFT", tagWrap, "RIGHT", 6, 0)
     mainBox.btnTag = btnTag
 
-    -- Dual-Tab Switcher (Timeline Preview | Export JSON) + Soft Milestone Toast Toggle
+    -- Dual-Tab Switcher (Timeline | Export) + Soft Whisper Toggle
     Journey.activeTab = Journey.activeTab or "timeline"
-    local tabTimeline = MakeGoldBtn(mainBox, "", 112, 23, function()
+    local tabTimeline = MakeGoldBtn(mainBox, "", 104, 23, function()
         Journey.activeTab = "timeline"
         Journey:RefreshWindow()
     end, true)
-    tabTimeline:SetPoint("TOPLEFT", 0, -169)
+    tabTimeline:SetPoint("TOPLEFT", 0, -90)
     mainBox.tabTimeline = tabTimeline
 
-    local tabExport = MakeGoldBtn(mainBox, "", 112, 23, function()
+    local tabExport = MakeGoldBtn(mainBox, "", 104, 23, function()
         Journey.activeTab = "export"
         Journey:RefreshWindow()
     end, false)
@@ -4760,10 +4744,10 @@ function Journey:BuildWindow()
     cbToast:SetPoint("LEFT", tabExport, "RIGHT", 16, 0)
     mainBox.cbToast = cbToast
 
-    -- Tab Panel 1: Readable In-Game Chronicle Timeline
+    -- Tab Panel 1: Clean Readable Chronicle Timeline (generous bottom margin = 32px for footer)
     local timelinePanel = CreateFrame("Frame", nil, mainBox)
-    timelinePanel:SetPoint("TOPLEFT", 0, -198)
-    timelinePanel:SetPoint("BOTTOMRIGHT", 0, 24)
+    timelinePanel:SetPoint("TOPLEFT", 0, -120)
+    timelinePanel:SetPoint("BOTTOMRIGHT", 0, 32)
     mainBox.timelinePanel = timelinePanel
 
     local tlWrap = CreateFrame("Frame", nil, timelinePanel, BackdropTemplateMixin and "BackdropTemplate" or nil)
@@ -4784,13 +4768,13 @@ function Journey:BuildWindow()
     tlScroll:SetPoint("BOTTOMRIGHT", -26, 8)
 
     local tlChild = CreateFrame("Frame", nil, tlScroll)
-    tlChild:SetSize(468, 220)
+    tlChild:SetSize(430, 220)
     tlScroll:SetScrollChild(tlChild)
     mainBox.tlChild = tlChild
 
     local tlText = tlChild:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     tlText:SetPoint("TOPLEFT", 2, -2)
-    tlText:SetWidth(464)
+    tlText:SetWidth(426)
     tlText:SetJustifyH("LEFT")
     tlText:SetJustifyV("TOP")
     tlText:SetSpacing(5)
@@ -4798,8 +4782,8 @@ function Journey:BuildWindow()
 
     -- Tab Panel 2: Export Controls (Privacy + Digest Mode + Generate) & JSON EditBox
     local exportPanel = CreateFrame("Frame", nil, mainBox)
-    exportPanel:SetPoint("TOPLEFT", 0, -198)
-    exportPanel:SetPoint("BOTTOMRIGHT", 0, 24)
+    exportPanel:SetPoint("TOPLEFT", 0, -120)
+    exportPanel:SetPoint("BOTTOMRIGHT", 0, 32)
     mainBox.exportPanel = exportPanel
 
     local cbParty = MakeCheckToggle(exportPanel, "", function(checked)
@@ -4823,7 +4807,7 @@ function Journey:BuildWindow()
     cbDigest:SetPoint("LEFT", cbRealm.txt, "RIGHT", 10, 0)
     mainBox.cbDigest = cbDigest
 
-    local btnGen = MakeGoldBtn(exportPanel, "", 102, 23, function()
+    local btnGen = MakeGoldBtn(exportPanel, "", 92, 23, function()
         Journey:PopulateExportBox()
     end, true)
     btnGen:SetPoint("TOPRIGHT", 0, 0)
@@ -4850,7 +4834,7 @@ function Journey:BuildWindow()
     local exportBox = CreateFrame("EditBox", nil, scroll)
     exportBox:SetMultiLine(true)
     exportBox:SetFontObject("ChatFontSmall")
-    exportBox:SetWidth(464)
+    exportBox:SetWidth(426)
     exportBox:SetAutoFocus(false)
     exportBox:SetTextColor(0.92, 0.88, 0.78)
     exportBox:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
@@ -4858,9 +4842,10 @@ function Journey:BuildWindow()
     mainBox.exportBox = exportBox
 
     local exportHint = mainBox:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    exportHint:SetPoint("BOTTOMLEFT", 2, 4)
-    exportHint:SetPoint("BOTTOMRIGHT", -2, 4)
+    exportHint:SetPoint("BOTTOMLEFT", 2, 8)
+    exportHint:SetPoint("BOTTOMRIGHT", -2, 8)
     exportHint:SetJustifyH("LEFT")
+    exportHint:SetWordWrap(false)
     exportHint:SetTextColor(0.76, 0.68, 0.52)
     mainBox.exportHint = exportHint
 
@@ -4915,51 +4900,35 @@ function Journey:RefreshWindow()
 
     local rec = self:IsRecording()
     mb.statusTxt:SetText(rec
-        and ("|cff6ee07a[" .. (L.ON or "ON") .. "]|r " .. (L.JOURNEY_STATUS_ON or "Recording real-time milestones (2nd-person POV)"))
-        or  ("|cff999999[" .. (L.OFF or "OFF") .. "]|r " .. (L.JOURNEY_STATUS_OFF or "Paused (zero events active)")))
+        and ("|cff6ee07a[" .. (L.ON or "ON") .. "]|r " .. (L.JOURNEY_STATUS_ON or "Recording"))
+        or  ("|cff999999[" .. (L.OFF or "OFF") .. "]|r " .. (L.JOURNEY_STATUS_OFF or "Paused")))
     mb.btnToggle.txt:SetText(rec and (L.JOURNEY_BTN_PAUSE or "Pause") or (L.JOURNEY_BTN_RESUME or "Resume"))
     mb.btnClear.txt:SetText((GetTime() < self.confirmClearUntil)
         and (L.JOURNEY_BTN_CONFIRM_CLEAR or "Confirm?")
         or  (L.JOURNEY_BTN_CLEAR or "Clear"))
 
-    local s = j.summary
-    local zoneCnt = #(s.firstZones or {})
-    mb.statLine1:SetText(string.format(
-        L.JOURNEY_STAT_1 or "Zones: %d  |  Quests: %d  |  Dungeons: %d  |  Deaths: %d  |  Milestones: %d  |  Notes: %d",
-        zoneCnt, s.quests or 0, s.dungeons or 0, s.deaths or 0, s.milestones or 0, s.memos or 0))
-
-    local topNem = TopNMap(s.nemesis, 1)[1]
-    local topAlly = TopNMap(s.companions, 1)[1]
-    local topZone = TopNMap(s.zoneTime, 1)[1]
-    local none = L.NONE or "none"
-    local isEn = (AN.UI_LOCALE == "enUS")
-    local nemStr = topNem and (topNem.name .. "×" .. topNem.count) or none
-    local allyStr = topAlly and (topAlly.name .. "×" .. topAlly.count) or none
-    local bindStr = SafeStr(j.lastBindLoc) or none
-    local favZoneStr = topZone and (topZone.name .. " " .. FormatDurationShort(topZone.count, isEn)) or none
-    mb.statLine2:SetText(string.format(
-        L.JOURNEY_STAT_2 or "Top Nemesis: %s  |  Top Ally: %s  |  Hearth Inn: %s",
-        nemStr, allyStr, bindStr))
-    if mb.statLine3 then
-        mb.statLine3:SetText(string.format(
-            L.JOURNEY_STAT_3 or "Beloved Zone: %s  |  Discovered: %d  |  Flights: %d  |  Events: %d",
-            favZoneStr, s.discovered or 0, s.flights or 0, #j.events))
-    end
-
     mb.btnMemo.txt:SetText(L.JOURNEY_BTN_MEMO or "Add Note")
     if mb.btnChapter then mb.btnChapter.txt:SetText(L.JOURNEY_BTN_CHAPTER or "Chapter") end
     if mb.btnTag then mb.btnTag.txt:SetText(L.JOURNEY_BTN_TAGLINE or "Save Motto") end
+    if mb.memoPh then
+        mb.memoPh:SetText(L.JOURNEY_MEMO_PH or "Jot down a thought or new chapter title...")
+        mb.memoPh:SetShown((mb.memoEdit:GetText() or "") == "" and not mb.memoEdit:HasFocus())
+    end
     if mb.tagEdit and not mb.tagEdit:HasFocus() then
         mb.tagEdit:SetText(j.bookTagline or "")
     end
+    if mb.tagPh then
+        mb.tagPh:SetText(L.JOURNEY_TAG_PH or "Adventure book subtitle / motto (optional)...")
+        mb.tagPh:SetShown((mb.tagEdit:GetText() or "") == "" and not mb.tagEdit:HasFocus())
+    end
 
     local tab = self.activeTab or "timeline"
-    mb.tabTimeline.txt:SetText(L.JOURNEY_TAB_TIMELINE or "Chronicle Timeline")
-    mb.tabExport.txt:SetText(L.JOURNEY_TAB_EXPORT or "Export JSON")
+    mb.tabTimeline.txt:SetText(L.JOURNEY_TAB_TIMELINE or "Timeline")
+    mb.tabExport.txt:SetText(L.JOURNEY_TAB_EXPORT or "Export")
     StyleGoldBtn(mb.tabTimeline, tab == "timeline")
     StyleGoldBtn(mb.tabExport, tab == "export")
 
-    mb.cbToast.txt:SetText(L.JOURNEY_TOAST_OPT or "Highlight whisper")
+    mb.cbToast.txt:SetText(L.JOURNEY_TOAST_OPT or "Chat whisper")
     mb.cbToast:SetChecked(j.notifyMilestones ~= false)
     mb.cbParty.txt:SetText(L.JOURNEY_PRIV_PARTY or "Mask allies")
     mb.cbRealm.txt:SetText(L.JOURNEY_PRIV_REALM or "Hide realm")
@@ -4967,7 +4936,7 @@ function Journey:RefreshWindow()
     mb.cbParty:SetChecked(j.privacy and j.privacy.anonymizeParty == true)
     mb.cbRealm:SetChecked(j.privacy and j.privacy.hideRealm == true)
     mb.cbDigest:SetChecked(j.exportDigest ~= false)
-    mb.btnGen.txt:SetText(L.JOURNEY_BTN_EXPORT or "Generate Export")
+    mb.btnGen.txt:SetText(L.JOURNEY_BTN_EXPORT or "Generate")
 
     if tab == "timeline" then
         mb.timelinePanel:Show()
@@ -4976,12 +4945,12 @@ function Journey:RefreshWindow()
         mb.tlText:SetText(tlStr)
         local h = math.max(220, (mb.tlText:GetStringHeight() or 200) + 18)
         mb.tlChild:SetHeight(h)
-        mb.exportHint:SetText(L.JOURNEY_TIMELINE_HINT or "Showing latest 40 adventure highlights. Type above to save a note or start a new chapter.")
+        mb.exportHint:SetText(L.JOURNEY_TIMELINE_HINT or "Add notes or chapters above; switch to Export anytime.")
     else
         mb.timelinePanel:Hide()
         mb.exportPanel:Show()
         if (mb.exportBox:GetText() or "") == "" then
-            mb.exportHint:SetText(L.JOURNEY_EXPORT_HINT or "Digest mode keeps all highlights compact for Ctrl+C; full data is also saved in SavedVariables/AzerothNarrator.lua.")
+            mb.exportHint:SetText(L.JOURNEY_EXPORT_HINT or "Click Generate and press Ctrl+C; full data is also saved locally.")
         end
     end
 end

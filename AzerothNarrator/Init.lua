@@ -4,7 +4,7 @@ local AN = {}
 _G.AzerothNarrator = AN
 
 AN.ADDON_NAME = ADDON_NAME
-AN.VERSION = "1.0.0"
+AN.VERSION = "1.0.1"
 
 function AN.GetDefaultLocale()
     local loc = (GetLocale and GetLocale()) or "zhCN"
