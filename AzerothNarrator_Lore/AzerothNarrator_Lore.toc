@@ -8,6 +8,8 @@
 ## IconTexture: Interface\AddOns\AzerothNarrator\Textures\HearthChronicle
 ## X-Category: Quests & Leveling, Audio & Video, Roleplay
 ## X-Website: https://github.com/hengheng2100/AzerothNarrator
+## X-Curse-Project-ID: 1865568
+## X-Wago-ID: ANz7Mb64
 ## Dependencies: AzerothNarrator
 
 LoreData.lua
