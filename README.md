@@ -35,9 +35,9 @@
 
 | Package | Size (approx.) | Contents |
 |---|---:|---|
-| **1. Core Addon (Required)** `AzerothNarrator-v1.0.1.zip` | **~0.9 MB** | Core engine + bilingual subtitle & story pack |
-| **2. English Voice Pack (Optional)** `AzerothNarrator-Voice-enUS-v1.0.0.zip` | **~152 MB** | Full English female tavern narration (12.2 hrs) |
-| **3. Chinese Voice Pack (Optional)** `AzerothNarrator-Voice-zhCN-v1.0.0.zip` | **~150 MB** | Full Chinese male fireside narration (10.9 hrs) |
+| **1. Core Addon (Required)** `AzerothNarrator-v1.0.2.zip` | **~0.9 MB** | Core engine + bilingual subtitle & story pack |
+| **2. English Voice Pack (Optional)** `AzerothNarrator-Voice-enUS-v1.0.2.zip` | **~153 MB** | Full English female tavern narration (12.2 hrs) |
+| **3. Chinese Voice Pack (Optional)** `AzerothNarrator-Voice-zhCN-v1.0.2.zip` | **~151 MB** | Full Chinese male fireside narration (10.9 hrs) |
 
 ### Quick Install
 1. Download the **Core Addon** and your preferred **Voice Pack(s)** from [GitHub Releases](https://github.com/hengheng2100/AzerothNarrator/releases) and extract all folders into `<WoW Directory>\_forever_\Interface\AddOns\`.

@@ -2,6 +2,10 @@
 
 All notable changes to **AzerothNarrator** are documented in this file.
 
+## [1.0.2] - 2026-12-12 — Hidden Journey Easter Eggs / 旅途隐藏彩蛋更新
+- Added hidden bilingual tribute easter eggs (with new voiced audio in the `Core` voice packs) waiting to be discovered across Azeroth.
+- Added an optional **Chinese All-in-One (`CN-AllInOne`)** community bundle containing the core addon, subtitles, and full Chinese voice packs in one archive.
+
 ## [1.0.1] - 2026-12-11 — UI & Minimap Polish / 界面与交互精修
 - **Minimap Left-Click**: Clicking the minimap Candlelight icon while idle now opens the quick menu directly (toggles the storyteller card during playback).
 - **Adventure Journal UI**: Streamlined the opt-in prompt and journal panel with cleaner, warmer tavern wording and a more compact layout.

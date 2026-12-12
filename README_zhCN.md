@@ -34,9 +34,10 @@
 
 | 下载包 | 体积（约） | 说明 |
 |---|---:|---|
-| **① 主插件包（必装）** `AzerothNarrator-v1.0.1.zip` | **~0.9 MB** | 核心引擎 + 中英双语字幕故事包 |
-| **② 中文语音包（推荐）** `AzerothNarrator-Voice-zhCN-v1.0.0.zip` | **~150 MB** | 中文男声炉火说书全套音频（10.9 小时） |
-| **③ 英文语音包（可选）** `AzerothNarrator-Voice-enUS-v1.0.0.zip` | **~152 MB** | 英文女声酒馆叙事全套音频（12.2 小时） |
+| **① 主插件包（必装）** `AzerothNarrator-v1.0.2.zip` | **~0.9 MB** | 核心引擎 + 中英双语字幕故事包 |
+| **② 中文语音包（推荐）** `AzerothNarrator-Voice-zhCN-v1.0.2.zip` | **~151 MB** | 中文男声炉火说书全套音频（10.9 小时） |
+| **③ 英文语音包（可选）** `AzerothNarrator-Voice-enUS-v1.0.2.zip` | **~153 MB** | 英文女声酒馆叙事全套音频（12.2 小时） |
+| **★ 中文懒人整合包（一步到位）** `AzerothNarrator-CN-AllInOne-v1.0.2.zip` | **~152 MB** | 内含主包 + 字幕 + 全套中文语音，解压即听 |
 
 ### 安装步骤
 1. 前往 [GitHub Releases](https://github.com/hengheng2100/AzerothNarrator/releases) 下载 **① 主插件包** 与所需语言的 **语音包**，将包内文件夹解压至 `<魔兽目录>\_forever_\Interface\AddOns\`。

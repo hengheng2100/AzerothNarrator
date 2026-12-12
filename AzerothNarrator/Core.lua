@@ -261,6 +261,72 @@ f:SetScript("OnEvent", function(_, event, ...)
         C_Timer.After(1.0, function()
             AN.Scheduler:EnqueueList(AN.Registry:GetTriggers("quest_complete", questID))
         end)
+    elseif event == "ITEM_TEXT_READY" then
+        if not (AN.db and AN.db.enabled) then return end
+        local rawTitle = ItemTextGetItem and ItemTextGetItem()
+        if issecretvalue and issecretvalue(rawTitle) then rawTitle = nil end
+        local bookTitle = (type(rawTitle) == "string") and rawTitle or ""
+        local zone = (GetRealZoneText and GetRealZoneText()) or ""
+        local sub = (GetSubZoneText and GetSubZoneText()) or ""
+        local btLow, zLow, sLow = bookTitle:lower(), zone:lower(), sub:lower()
+        local isUtherBook = (
+            bookTitle:find("光明使者乌瑟尔", 1, true)
+            or btLow:find("uther the lightbringer", 1, true)
+            or ((sub:find("乌瑟尔", 1, true) or sLow:find("uther", 1, true)) and (bookTitle ~= ""))
+            or ((zone:find("西瘟疫", 1, true) or zLow:find("western plaguelands", 1, true))
+                and (bookTitle:find("乌瑟尔", 1, true) or btLow:find("uther", 1, true)))
+        )
+        if isUtherBook then
+            local list = AN.Registry:GetTriggers("book_read", "uthers_tomb_book")
+            local nid = (list and list[1]) or "egg_uthers_tomb_silver_hand"
+            local cur = AN.Player and AN.Player.current
+            local now = GetTime()
+            if (not cur or cur.nodeId ~= nid) and (now - (AN._lastEggTs or 0) > 10) then
+                AN._lastEggTs = now
+                AN.Debug("彩蛋触发（乌瑟尔之墓翻书）：%s (%s)", nid, bookTitle)
+                AN.Scheduler:Enqueue(nid, true)
+            end
+        end
+    elseif event == "CHAT_MSG_SAY" or event == "CHAT_MSG_YELL"
+        or event == "CHAT_MSG_GUILD" or event == "CHAT_MSG_OFFICER"
+        or event == "CHAT_MSG_PARTY" or event == "CHAT_MSG_PARTY_LEADER"
+        or event == "CHAT_MSG_RAID" or event == "CHAT_MSG_RAID_LEADER"
+        or event == "CHAT_MSG_INSTANCE_CHAT" or event == "CHAT_MSG_INSTANCE_CHAT_LEADER"
+        or event == "CHAT_MSG_CHANNEL" or event == "CHAT_MSG_WHISPER_INFORM" then
+        if not (AN.db and AN.db.enabled) then return end
+        local rawMsg, rawSender = ...
+        local rawGuid = select(12, ...)
+        if issecretvalue and (issecretvalue(rawMsg) or issecretvalue(rawSender) or issecretvalue(rawGuid)) then
+            return
+        end
+        if type(rawMsg) ~= "string" or rawMsg == "" then return end
+        local isSelf = (event == "CHAT_MSG_WHISPER_INFORM")
+        if not isSelf then
+            local myGuid = UnitGUID and UnitGUID("player")
+            if type(rawGuid) == "string" and type(myGuid) == "string" and rawGuid == myGuid then
+                isSelf = true
+            elseif type(rawSender) == "string" and UnitName then
+                local myName = UnitName("player")
+                local shortSender = rawSender:match("^([^%-]+)") or rawSender
+                if myName and shortSender == myName then isSelf = true end
+            end
+        end
+        if not isSelf then return end
+
+        local msgLow = rawMsg:lower()
+        local matched = {}
+        if rawMsg:find("北域", 1, true) or msgLow:find("beiyu", 1, true) then
+            matched[#matched + 1] = "egg_guild_beiyu"
+        end
+        if rawMsg:find("浮生半卷", 1, true) or msgLow:find("fusheng", 1, true) then
+            matched[#matched + 1] = "egg_guild_fusheng"
+        end
+        for _, nid in ipairs(matched) do
+            if not AN.State:IsConsumed(nid) then
+                AN.Debug("彩蛋触发（玩家聊天关键字）：%s", nid)
+                AN.Scheduler:Enqueue(nid, false)
+            end
+        end
     elseif event == "PLAYER_LOGOUT" then
         if AN.CameraDirector and AN.CameraDirector.RestoreImmediate then
             AN.CameraDirector:RestoreImmediate()
@@ -293,7 +359,11 @@ for _, e in ipairs({
     "GOSSIP_CLOSED", "QUEST_FINISHED",
     "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED",
     "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA",
-    "QUEST_ACCEPTED", "QUEST_TURNED_IN",
+    "QUEST_ACCEPTED", "QUEST_TURNED_IN", "ITEM_TEXT_READY",
+    "CHAT_MSG_SAY", "CHAT_MSG_YELL", "CHAT_MSG_GUILD", "CHAT_MSG_OFFICER",
+    "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER",
+    "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER",
+    "CHAT_MSG_CHANNEL", "CHAT_MSG_WHISPER_INFORM",
     "VOICE_CHAT_TTS_PLAYBACK_STARTED", "VOICE_CHAT_TTS_PLAYBACK_FINISHED", "VOICE_CHAT_TTS_PLAYBACK_FAILED",
 }) do
     pcall(f.RegisterEvent, f, e)

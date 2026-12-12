@@ -11,12 +11,13 @@ local hideTimerToken = 0
 local CUSTOM_ICON_PATH = "Interface\\AddOns\\AzerothNarrator\\Textures\\HearthChronicle"
 
 local CATEGORY_STYLES = {
-    prologue = { icon = "Interface\\Icons\\Spell_Fire_Fire",  key = "CAT_PROLOGUE",  r = 0.96, g = 0.68, b = 0.28 },
-    zone     = { icon = "Interface\\Icons\\INV_Misc_Map_01",  key = "CAT_ZONE",      r = 0.88, g = 0.74, b = 0.42 },
-    subzone  = { icon = "Interface\\Icons\\INV_Misc_Map_01",  key = "CAT_SUBZONE",   r = 0.84, g = 0.72, b = 0.46 },
-    quest    = { icon = "Interface\\Icons\\INV_Misc_Note_01", key = "CAT_QUEST",     r = 0.95, g = 0.80, b = 0.36 },
-    dungeon  = { icon = "Interface\\Icons\\INV_Misc_Key_14",  key = "CAT_DUNGEON",   r = 0.88, g = 0.56, b = 0.38 },
-    default  = { icon = CUSTOM_ICON_PATH,                     key = "CAT_CHRONICLE", r = 0.90, g = 0.74, b = 0.40 },
+    prologue   = { icon = "Interface\\Icons\\Spell_Fire_Fire",  key = "CAT_PROLOGUE",   r = 0.96, g = 0.68, b = 0.28 },
+    easter_egg = { icon = CUSTOM_ICON_PATH,                     key = "CAT_EASTER_EGG", r = 0.98, g = 0.78, b = 0.38 },
+    zone       = { icon = "Interface\\Icons\\INV_Misc_Map_01",  key = "CAT_ZONE",       r = 0.88, g = 0.74, b = 0.42 },
+    subzone    = { icon = "Interface\\Icons\\INV_Misc_Map_01",  key = "CAT_SUBZONE",    r = 0.84, g = 0.72, b = 0.46 },
+    quest      = { icon = "Interface\\Icons\\INV_Misc_Note_01", key = "CAT_QUEST",      r = 0.95, g = 0.80, b = 0.36 },
+    dungeon    = { icon = "Interface\\Icons\\INV_Misc_Key_14",  key = "CAT_DUNGEON",    r = 0.88, g = 0.56, b = 0.38 },
+    default    = { icon = CUSTOM_ICON_PATH,                     key = "CAT_CHRONICLE",  r = 0.90, g = 0.74, b = 0.40 },
 }
 
 local function ApplyCardIcon(tex, path)
@@ -43,6 +44,8 @@ local function GetCategoryStyle(cur)
     local tt = cur.triggerType or ""
     if nid == "sys_welcome_prologue" or tt == "first_rest" then
         return CATEGORY_STYLES.prologue
+    elseif tt == "book_read" or tt == "chat_keyword" or tt == "easter_egg" or nid:sub(1, 4) == "egg_" then
+        return CATEGORY_STYLES.easter_egg
     elseif tt == "dungeon_intro" then
         return CATEGORY_STYLES.dungeon
     elseif tt == "zone_enter" then

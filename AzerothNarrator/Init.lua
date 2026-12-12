@@ -4,7 +4,7 @@ local AN = {}
 _G.AzerothNarrator = AN
 
 AN.ADDON_NAME = ADDON_NAME
-AN.VERSION = "1.0.1"
+AN.VERSION = "1.0.2"
 
 function AN.GetDefaultLocale()
     local loc = (GetLocale and GetLocale()) or "zhCN"
@@ -56,6 +56,9 @@ AN.DEFAULTS = {
     priorities = {
         manual = 100,
         first_rest = 90,
+        book_read = 85,
+        chat_keyword = 85,
+        easter_egg = 85,
         dungeon_intro = 80,
         arc_chapter = 70,
         arc_recap = 70,

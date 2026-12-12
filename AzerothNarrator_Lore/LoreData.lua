@@ -3,7 +3,7 @@
 local AN = _G.AzerothNarrator
 if not AN or not AN.RegisterLorePack then return end
 
-local meta = { packId = "core_lore_v3", build = "2026-12-10 21:28" }
+local meta = { packId = "core_lore_v3", build = "2026-12-12 13:27" }
 local nodes = {
     ["alt_dungeon_dalaran_crisis"] = { dim = "dungeon", t = "dungeon_intro", k = "达拉然城", faction = "common", prio = 50, arc = "story_alt_dalaran_crisis_alliance", validZones = {"达拉然城", "达拉然", "邪能林地"}, validZoneIds = {16544, 16558, 16559} },
     ["alt_q500_accept_crushridge"] = { dim = "quest", t = "quest_accept", k = 500, faction = "alliance", prio = 58, arc = "story_alt_mountain_wastes", validZones = {"奥特兰克山脉", "希尔斯布莱德丘陵"}, validZoneIds = {36, 267} },
@@ -342,6 +342,9 @@ local nodes = {
     ["dwp_subzone_deadmans_crossing"] = { dim = "subzone", t = "subzone_enter", k = "死者十字", faction = "common", prio = 45, arc = "story_dwp_silent_canyon", validZones = {"逆风小径"}, validZoneIds = {41} },
     ["dwp_subzone_karazhan"] = { dim = "subzone", t = "subzone_enter", k = "卡拉赞", faction = "common", prio = 45, arc = "story_dwp_silent_canyon", validZones = {"逆风小径"}, validZoneIds = {41} },
     ["dwp_zone_enter_deadwind"] = { dim = "zone", t = "zone_enter", k = "逆风小径", faction = "common", prio = 35, arc = "story_dwp_silent_canyon", validZones = {"逆风小径"}, validZoneIds = {41} },
+    ["egg_guild_beiyu"] = { dim = "easter_egg", t = "chat_keyword", k = "北域", faction = "common", prio = 85, arc = "arc_system_easter_eggs" },
+    ["egg_guild_fusheng"] = { dim = "easter_egg", t = "chat_keyword", k = "浮生半卷", faction = "common", prio = 85, arc = "arc_system_easter_eggs" },
+    ["egg_uthers_tomb_silver_hand"] = { dim = "easter_egg", t = "book_read", k = "uthers_tomb_book", faction = "common", prio = 85, arc = "arc_system_easter_eggs" },
     ["elw_q106_accept_young_lovers"] = { dim = "quest", t = "quest_accept", k = 106, faction = "alliance", prio = 55, arc = "story_elw_farms_feud_and_love", validZones = {"艾尔文森林"}, validZoneIds = {12} },
     ["elw_q109_accept_westfall_bridge"] = { dim = "quest", t = "quest_accept", k = 109, faction = "alliance", prio = 70, arc = "story_elw_stormwind_heartland", validZones = {"艾尔文森林", "西部荒野"}, validZoneIds = {12, 40} },
     ["elw_q123_accept_collector"] = { dim = "quest", t = "quest_accept", k = 123, faction = "alliance", prio = 65, arc = "story_elw_red_masks_in_woods", validZones = {"艾尔文森林"}, validZoneIds = {12} },
@@ -1828,6 +1831,12 @@ local scripts = {
     ["dwp_subzone_karazhan__common__zhCN__tavern"] = { node = "dwp_subzone_karazhan", pov = "common", locale = "zhCN", style = "tavern", title = "卡拉赞：守护者麦迪文的漆黑孤塔", text = "仰起头，一道如长剑般刺入灰暗天幕的黑色尖塔骤然压在眼前——那就是卡拉赞。昔日最后的守护者麦迪文曾在此独居，倾听星辰与魔网的回响；可随着第一次战争那场改变整个艾泽拉斯命运的剧变落幕，这座曾汇集无穷奥术秘辛的高塔也随之陷入诡异的死寂。传闻铁门之后至今仍回荡着早已死去的舞步与低语，塔下的地窖更埋藏着不为人知的秘密。哪怕好奇心再重，站在门外远远望上一眼，也已足够令人心生敬畏。" },
     ["dwp_zone_enter_deadwind__common__enUS__tavern"] = { node = "dwp_zone_enter_deadwind", pov = "common", locale = "enUS", style = "tavern", title = "Entering Deadwind Pass: The Gorge Where Even Wind Turns Away", text = "Step beyond the mist of Duskwood and even the birds and insects fall abruptly silent — you have entered Deadwind Pass. Hemmed in by stark gray cliffs, this bleak canyon forms the sole road east toward the Swamp of Sorrows, though few travelers care to linger here for even a breath. Parched, twisted branches grate against each other in the chill wind. No lanterns burn in this gorge, and no village offers shelter — only vicious ogres prowling the shadows and a creeping cold that clings to the bone. Pull your cloak tight and quicken your stride, adventurer. Some lands carry histories too heavy ever to wake from." },
     ["dwp_zone_enter_deadwind__common__zhCN__tavern"] = { node = "dwp_zone_enter_deadwind", pov = "common", locale = "zhCN", style = "tavern", title = "踏入逆风小径：连风声都绕行的死寂峡谷", text = "刚一告别暮色森林的浓雾，连鸟鸣与虫声便骤然断绝了——你已经踏进逆风小径。这条夹在灰色绝壁之间的幽深峡谷，是通往东方悲伤沼泽的必经之路，却几乎没有旅人愿意在这里多歇半步。焦枯扭曲的枝桠在冷风里发出干涩的摩擦声，峡谷里没有灯火，没有村庄，只有盘踞在暗处的凶残食人魔与无处不在的阴森寒意。拉紧斗篷、加快脚步吧，冒险者，有些土地自从沾染了太沉重的往事，就再也没能醒过来。" },
+    ["egg_guild_beiyu__common__enUS__tavern"] = { node = "egg_guild_beiyu", pov = "common", locale = "enUS", style = "tavern", title = "Storyteller's Blessing: Beiyu Guild", text = "Traveler, did you just mention the Beiyu guild? Please send my warmest blessings to our friends there." },
+    ["egg_guild_beiyu__common__zhCN__tavern"] = { node = "egg_guild_beiyu", pov = "common", locale = "zhCN", style = "tavern", title = "说书人致意：北域公会", text = "旅人，你提到了北域公会吗？为我向伙伴们带去祝福。" },
+    ["egg_guild_fusheng__common__enUS__tavern"] = { node = "egg_guild_fusheng", pov = "common", locale = "enUS", style = "tavern", title = "Storyteller's Blessing: Fusheng Banjuan Guild", text = "Traveler, did you just mention the Fusheng Banjuan guild? Please send my warmest blessings to our friends there." },
+    ["egg_guild_fusheng__common__zhCN__tavern"] = { node = "egg_guild_fusheng", pov = "common", locale = "zhCN", style = "tavern", title = "说书人致意：浮生半卷公会", text = "旅人，你提到了浮生半卷公会吗？为我向伙伴们带去祝福。" },
+    ["egg_uthers_tomb_silver_hand__common__enUS__tavern"] = { node = "egg_uthers_tomb_silver_hand", pov = "common", locale = "enUS", style = "tavern", title = "Storyteller's Memory: The Silver Hand & Old Friends", text = "Adventurer, this place stirs up memories from long, long ago. My very first guild was the Silver Hand on the Whisperwind realm back in 2005, led by Liangbaiyi—those were days filled with dear friends and treasured memories. Later, on the Anniversary realms, I joined the Beiyu guild, and that too was a wonderful journey. My friends shared so many good times with me; though we can never go back, the memories endure forever. Over twenty years ago we were so young. My own Green Dream may still rest somewhere on the retail realms, and Auzzy seldom logs on to the Anniversary realm anymore. Shouwang Dushi, Mingjing Zhishui, Ironforge Watcher, the Chenxi siblings, Shoutang Mingying—old friends, I miss you all, thank you for being there! And traveler, this storyteller will keep walking beside you across every corner of Azeroth." },
+    ["egg_uthers_tomb_silver_hand__common__zhCN__tavern"] = { node = "egg_uthers_tomb_silver_hand", pov = "common", locale = "zhCN", style = "tavern", title = "说书人往事：白银之手与二十年故友", text = "冒险者，这里让我想起了一些久远以前的往事。我最初的公会是二零零五年清风之语服务器的白银之手公会，两百亿是会长，那时有很多好朋友，很多珍贵的回忆；后来在周年服加入了北域公会，也是一段美好的旅程。朋友们陪我度过了很多好时光，虽然回不去从前，可记忆永存。二十多年前我们那么年轻，我自己的绿色梦幻也许正长眠于正式服的某处，Auzzy在周年服上的也少了。守望都市、明镜止水、铁炉监察者、晨曦姐弟、手烫命硬，伙伴们！想念你们，感谢陪伴！而旅人，我这个说书人也将继续陪伴你在艾泽拉斯四处畅游。" },
     ["elw_q106_accept_young_lovers__common__enUS__tavern"] = { node = "elw_q106_accept_young_lovers", pov = "common", locale = "enUS", style = "tavern", title = "A Feud Between Two Farms: Letters by the River", text = "Elwynn Forest is not all blades and shadows. South of Goldshire, between two neighboring homesteads, a generations-old country feud rages on. The Stonefields to the west and the Maclures to the east can turn anything—a lost necklace or a wandering sow—into a shouting match. Naturally, that is exactly where young Maybell Maclure and Tommy Joe Stonefield chose to fall in love. Carry her secret letter west to the riverbank; in a world crowded with war and bandits, helping two young hearts meet is a welcome bit of warmth." },
     ["elw_q106_accept_young_lovers__common__zhCN__tavern"] = { node = "elw_q106_accept_young_lovers", pov = "common", locale = "zhCN", style = "tavern", title = "两座农场的世仇：河畔的秘密情书", text = "艾尔文森林并不只有刀光剑影，闪金镇南郊的田埂之间，还上演着一场代代相传的乡野恩怨。西边的斯通菲尔德家和东边的马科伦家门户相对，平日里连一条项链、一头偷吃菜地的大母猪都能吵翻天。偏偏两家的年轻人——梅贝尔和托米·乔，就这么隔着世仇偷偷动了心。帮这位姑娘把情书递到西边河畔吧，在满是战火与盗匪的世道里，替一对年轻恋人搭座桥，也算旅途中难得的温柔差事。" },
     ["elw_q109_accept_westfall_bridge__common__enUS__tavern"] = { node = "elw_q109_accept_westfall_bridge", pov = "common", locale = "enUS", style = "tavern", title = "Across the Western Bridge: A Call from Sentinel Hill", text = "Word of your deeds in Elwynn has reached the garrison's officers. For all its gnolls and bandits, this forest still rests under Stormwind's watchful shadow. Cross that western stone bridge, however, and you enter Westfall—a once-prosperous farmland the kingdom can scarcely spare troops to protect. Rumor has it a veteran named Gryan Stoutmantle has rallied local farmers into a People's Militia, clinging to Sentinel Hill in the heart of the plains. Pack your supplies and head west; beyond these green boughs, a heavier story awaits." },
@@ -3378,6 +3387,13 @@ local scripts = {
     ["ws_zone_enter_winterspring__horde__zhCN__tavern"] = { node = "ws_zone_enter_winterspring", pov = "horde", locale = "zhCN", style = "tavern", title = "踏入冬泉谷：白雪荒原与北境立足之地", text = "走出阴沉的木喉要塞，卡利姆多最北端的风雪迎头浇了下来——欢迎来到冬泉谷。比起南边泥泞腐败的费伍德，这里的空气干净得近乎锋利，却也处处透着杀机。东边的永望镇是热砂企业撑起的避风港，往北的荒原里，部落的开拓者正顶着风雪与猛兽艰难扎根；南边山谷深处，更隐隐传来蓝龙与不祥暗影的传闻。裹紧你的披风吧，冒险者，在这片冰天雪地里，唯有真正的猎手才能站稳脚跟。" },
 }
 local triggers = {
+    ["book_read"] = {
+        ["uthers_tomb_book"] = {"egg_uthers_tomb_silver_hand"},
+    },
+    ["chat_keyword"] = {
+        ["北域"] = {"egg_guild_beiyu"},
+        ["浮生半卷"] = {"egg_guild_fusheng"},
+    },
     ["dungeon_intro"] = {
         ["克罗多克要塞"] = {"rg_dungeon_kroldok"},
         ["剃刀沼泽"] = {"bar_dungeon_razorfen_kraul"},

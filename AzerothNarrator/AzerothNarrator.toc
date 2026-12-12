@@ -4,7 +4,7 @@
 ## Notes: Spoiler-safe, faction-aware bilingual fireside storyteller & personal adventure chronicle for WoW: Forever 1.60.1
 ## Notes-zhCN: 艾泽拉斯防剧透多维度双语有声叙事与个人冒险书插件（需配合 Lore 文本包与可选 Voice 语音包）
 ## Author: hengheng2100 (AzerothNarrator Team)
-## Version: 1.0.1
+## Version: 1.0.2
 ## IconTexture: Interface\AddOns\AzerothNarrator\Textures\HearthChronicle
 ## X-Category: Quests & Leveling, Audio & Video, Roleplay
 ## X-Website: https://github.com/hengheng2100/AzerothNarrator
